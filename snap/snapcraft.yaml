@@ -1,0 +1,50 @@
+name: serica-silkworm
+base: core24
+version: '1.1.0'
+summary: Silkworm sericulture monitor - instar, health, feeding, yield
+description: |
+  Serica knows what instar your silkworms are in, and judges temperature,
+  humidity, CO2, ammonia and leaf moisture against that stage, not one
+  fixed number. Health score, muscardine and flacherie risk indices, PID
+  heater, fan and humidifier duties, feeding plan and cocoon-yield
+  forecast. Desktop GUI plus command-line tool, fully offline.
+
+  This snap is free. The full Serica product is a US$9 download on
+  Payhip: https://payhip.com/b/rbVuh
+
+  Published by SimoesCTT under the Source-Available Licence 1.0.
+  Individual use is open; Linux distributions may not package or
+  redistribute Serica without prior written permission. This snap is
+  published by the author.
+
+  Source: https://github.com/SimoesCTT/serica-silkworm
+  Support: amexsimoes@gmail.com
+grade: stable
+confinement: strict
+title: Serica Silkworm Monitor
+contact: amexsimoes@gmail.com
+website: https://simoesctt.github.io/serica-silkworm/
+source-code: https://github.com/SimoesCTT/serica-silkworm
+issues: https://github.com/SimoesCTT/serica-silkworm/issues
+license: LicenseRef-Source-Available-1.0
+icon: snap/gui/icon.png
+apps:
+  serica-silkworm:
+    command: bin/serica-gui
+    desktop: snap/gui/serica-silkworm.desktop
+    plugs: [desktop, x11, wayland, opengl, home]
+  cli:
+    command: bin/serica
+    plugs: [home]
+parts:
+  serica-silkworm:
+    plugin: rust
+    source: .
+    build-packages: [libxkbcommon-dev, libxkbcommon-x11-dev, libwayland-dev, libx11-dev, libgl1-mesa-dev, libxcb1-dev, pkg-config]
+    stage-packages: [libgl1, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libxcb1]
+    override-build: |
+      cargo build --release --locked
+      cargo build --release --locked --manifest-path gui/Cargo.toml
+      mkdir -p "$CRAFT_PART_INSTALL/bin"
+      install -m755 target/release/serica "$CRAFT_PART_INSTALL/bin/serica"
+      install -m755 gui/target/release/serica-gui "$CRAFT_PART_INSTALL/bin/serica-gui"
