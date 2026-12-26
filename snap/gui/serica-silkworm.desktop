@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Serica Silkworm Monitor
+Comment=Silkworm instar, health, feeding plan and cocoon-yield forecast, offline
+Exec=serica-silkworm
+Icon=${SNAP}/meta/gui/icon.png
+Terminal=false
+Type=Application
+Categories=Science;Education;Utility;
