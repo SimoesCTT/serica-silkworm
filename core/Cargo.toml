@@ -1,6 +1,6 @@
 [package]
 name = "serica-core"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2021"
 description = "Serica silkworm sericulture engine: instar-aware climate, psychrometrics, PID, disease-risk, yield forecast. Std only."
 license = "LicenseRef-Source-Available-1.0"

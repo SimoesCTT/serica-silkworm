@@ -1,0 +1,15 @@
+[package]
+name = "serica-gui"
+version = "1.1.0"
+edition = "2021"
+description = "Serica desktop GUI - silkworm sericulture monitor (egui, Rust core)."
+license = "LicenseRef-Source-Available-1.0"
+
+[dependencies]
+serica-core = { path = "../core" }
+eframe = { version = "0.38", default-features = false, features = ["glow", "x11", "wayland", "default_fonts", "links", "clipboard", "accesskit"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

@@ -4,7 +4,7 @@ use std::fs;
 use std::process::exit;
 
 fn usage() {
-    eprintln!("Serica 1.0.0 — silkworm sericulture monitor (offline, Rust)\n\
+    eprintln!("Serica 1.1.0 — silkworm sericulture monitor (offline, Rust)\n\
 Usage:\n  serica analyze --stage 5 --temp 24.5 --rh 72 [--co2 900] [--nh3 4] [--leaf 72] [--lux 200] [--larvae 20000] [--price 8]\n\
   serica series --stage 4 --csv readings.csv [--interval-hours 1]\n\
   serica plan --day 18 [--larvae 20000]\n\

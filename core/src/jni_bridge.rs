@@ -28,4 +28,4 @@ pub extern "system" fn Java_com_simoesctt_serica_RustCore_nativeVerifyPro(
 }
 #[no_mangle]
 pub extern "system" fn Java_com_simoesctt_serica_RustCore_nativeVersion(
-    mut env:JNIEnv,_c:JClass)->jstring{ out(&mut env,"Serica core 1.0.0 (Rust, std only)".into()) }
+    mut env:JNIEnv,_c:JClass)->jstring{ out(&mut env,"Serica core 1.1.0 (Rust, std only)".into()) }

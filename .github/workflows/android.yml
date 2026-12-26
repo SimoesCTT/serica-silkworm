@@ -41,7 +41,9 @@ jobs:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
         run: |
           if [ -n "$KEYSTORE_B64" ]; then echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"; echo "KEYSTORE_PATH=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"; fi
-      - name: Build release APK and Linux CLI
+      - name: Install GUI system libraries
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libx11-dev libgl1-mesa-dev libxcb1-dev
+      - name: Build release APK, Linux CLI and desktop GUI
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
@@ -49,11 +51,13 @@ jobs:
         run: |
           gradle assembleRelease
           cargo build --release
+          cargo build --release --manifest-path gui/Cargo.toml
       - name: Package
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/release/*.apk dist/serica-silkworm-1.0.0.apk
+          cp app/build/outputs/apk/release/*.apk dist/serica-silkworm-1.1.0.apk
           cp target/release/serica dist/serica-linux-x86_64
+          cp gui/target/release/serica-gui dist/serica-gui-linux-x86_64
           sha256sum dist/* | tee dist/SHA256SUMS.txt
           ls -lh dist/
       - uses: actions/upload-artifact@v4
@@ -66,7 +70,7 @@ jobs:
         with:
           files: dist/*
           body: |
-            Serica 1.0.0 - silkworm sericulture monitor.
-            Instar-aware climate targets (I-V + spinning), health score, psychrometrics, muscardine/flacherie risk indices, PID heater/fan/humidifier duties, feeding plan, cocoon-yield forecast, CSV series analytics. Android (Kotlin + Rust core, no internet permission) and Linux CLI, same engine. Fully offline.
+            Serica 1.1.0 - silkworm sericulture monitor.
+            Instar-aware climate targets (I-V + spinning), health score, psychrometrics, muscardine/flacherie risk indices, PID heater/fan/humidifier duties, feeding plan, cocoon-yield forecast, CSV series analytics. Android app (Kotlin + Rust core, no internet permission), desktop GUI (egui) and Linux CLI - same engine, GUI on phone and desktop. Fully offline.
             Free: 1 batch, 7-day history. Pro US$9/month: unlimited batches, full history, export - email amexsimoes@gmail.com to subscribe, unlock code arrives by email. No refunds.
             Environmental guidance only; Serica does not diagnose disease.

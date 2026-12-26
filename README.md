@@ -3,8 +3,8 @@
 ![Serica](docs/cover.png)
 
 **Serica** (from *Bombyx mori*, the silkworm of the Silk Road) is an offline
-sericulture monitor for Android and Linux, written in Rust with a Kotlin
-Android shell. No account, no cloud, no internet permission — your rearing
+sericulture monitor with a **GUI on Android and desktop** (plus a Linux CLI),
+written in Rust with a Kotlin Android shell. No account, no cloud, no internet permission — your rearing
 data never leaves your phone.
 
 ## Why not just a thermometer?
@@ -45,6 +45,16 @@ Free: 1 batch, 7 days of history. **Serica Pro US$9/month**: unlimited
 batches, full history, CSV export. Subscribe via the in-app button or
 email amexsimoes@gmail.com — your monthly unlock code arrives by email.
 No refunds. Support: amexsimoes@gmail.com.
+
+## Desktop GUI
+
+![Serica desktop GUI](docs/gui-screenshot.png)
+
+Download `serica-gui-linux-x86_64` from the GitHub release and run it — a native
+window (egui, gold-on-dark) with stage picker, sliders for temperature/humidity/
+CO₂/ammonia/leaf/light, health score, actuator duty bars, history chart and the
+full report. Readings save to `~/.serica/history_<batch>.csv`. Build from source:
+`cargo build --release --manifest-path gui/Cargo.toml`.
 
 ## Linux CLI
 

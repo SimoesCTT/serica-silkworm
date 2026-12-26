@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Serica — Silkworm Sericulture Monitor</title>
-<meta name="description" content="Instar-aware silkworm climate monitor: health score, disease-risk indices, PID control, feeding plan and cocoon-yield forecast. Offline Rust engine, Android + Linux.">
+<meta name="description" content="Instar-aware silkworm climate monitor: health score, disease-risk indices, PID control, feeding plan and cocoon-yield forecast. Offline Rust engine, GUI on Android + desktop, plus CLI.">
 <style>
 body{background:#0e0e12;color:#eee6d2;font-family:Georgia,serif;margin:0;padding:0}
 .wrap{max-width:880px;margin:0 auto;padding:32px 20px 64px}
@@ -23,6 +23,7 @@ absolute humidity, vapour-pressure deficit, muscardine/flacherie risk indices, P
 heater/fan/humidifier duties, a feeding plan scaled to your larva count, and a
 cocoon-yield forecast. Fully offline: no account, no cloud, no internet permission.</p>
 
+<img class="cover" src="gui-screenshot.png" alt="Serica desktop GUI">
 <div class="card"><h2>Stage targets Serica enforces</h2>
 <table><tr><th>Stage</th><th>Temperature</th><th>Humidity</th><th>Leaf /10k larvae/day</th></tr>
 <tr><td>Instar I</td><td>27–28 °C</td><td>85–90 %</td><td>0.8 kg</td></tr>
@@ -36,13 +37,13 @@ cocoon-yield forecast. Fully offline: no account, no cloud, no internet permissi
 <p>Free: 1 batch, 7 days of history. <strong>Serica Pro US$9/month</strong>: unlimited
 batches, full history, CSV export. Your monthly unlock code is emailed after payment.
 No refunds. Support: amexsimoes@gmail.com.</p>
-<a class="btn" href="https://github.com/SimoesCTT/serica-silkworm/releases">Download (Android + Linux)</a>
+<a class="btn" href="https://github.com/SimoesCTT/serica-silkworm/releases">Download (Android + Desktop GUI + Linux)</a>
 <a class="btn" href="STRIPE_PRO_URL_PLACEHOLDER">Subscribe to Serica Pro — US$9/month</a>
 <a class="btn" href="PAYHIP_URL_PLACEHOLDER">Serica Pro on Payhip</a>
 <p><small>Environmental guidance only — Serica does not diagnose disease; pebrine/flacherie
 confirmation needs microscopic examination. Yield forecasts are indicative.</small></p></div>
 
 <p><small>Rust core, std only, zero dependencies, 16 unit tests. Same engine in the
-Android app (JNI/NDK) and the Linux CLI. © 2026 Americo Simoes (OLYSSIPO).
+Android app (JNI/NDK), the desktop GUI and the Linux CLI. © 2026 Americo Simoes (OLYSSIPO).
 Source-Available Licence 1.0.</small></p>
 </div></body></html>
