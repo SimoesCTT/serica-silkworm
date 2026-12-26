@@ -26,7 +26,7 @@ contact: amexsimoes@gmail.com
 website: https://simoesctt.github.io/serica-silkworm/
 source-code: https://github.com/SimoesCTT/serica-silkworm
 issues: https://github.com/SimoesCTT/serica-silkworm/issues
-license: LicenseRef-Source-Available-1.0
+license: Proprietary
 icon: snap/gui/icon.png
 apps:
   serica-silkworm:
