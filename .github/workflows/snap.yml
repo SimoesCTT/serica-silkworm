@@ -1,0 +1,33 @@
+name: Build snap
+on:
+  workflow_dispatch:
+  push:
+    paths: ['snap/**', '.github/workflows/snap.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install snapcraft
+        run: sudo snap install snapcraft --classic
+      - name: Build snap
+        run: |
+          set -o pipefail
+          sudo snapcraft pack --destructive-mode --verbose 2>&1 | tee snapcraft.log || { tail -c 3000 snapcraft.log | while IFS= read -r l; do echo "::error::$l"; done; exit 1; }
+          ls -lh *.snap
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: snap-build
+          path: |
+            *.snap
+            snapcraft.log
+      - name: Publish snap to snap-build release
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view snap-build >/dev/null 2>&1 || gh release create snap-build --title "Snap build" --notes "Snap Store build artifact, published by the author."
+          gh release upload snap-build *.snap --clobber
