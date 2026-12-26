@@ -1,0 +1,72 @@
+name: Android CI and Release
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Rust core and CLI tests
+        run: |
+          cargo test --release
+          cargo test --release --manifest-path core/Cargo.toml
+      - name: Unit tests
+        run: gradle testDebugUnitTest
+      - uses: nttld/setup-ndk@v1
+        id: setup-ndk
+        with:
+          ndk-version: r26d
+      - name: Build Rust core for Android (JNI/NDK)
+        env:
+          ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
+        run: |
+          rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+          cargo install cargo-ndk --locked
+          cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 -o app/src/main/jniLibs build --release --manifest-path core/Cargo.toml --features jni
+          find app/src/main/jniLibs -name "*.so" -exec ls -lh {} \;
+      - name: Decode signing keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"; echo "KEYSTORE_PATH=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"; fi
+      - name: Build release APK and Linux CLI
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: serica
+        run: |
+          gradle assembleRelease
+          cargo build --release
+      - name: Package
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/*.apk dist/serica-silkworm-1.0.0.apk
+          cp target/release/serica dist/serica-linux-x86_64
+          sha256sum dist/* | tee dist/SHA256SUMS.txt
+          ls -lh dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: serica-silkworm
+          path: dist/
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          body: |
+            Serica 1.0.0 - silkworm sericulture monitor.
+            Instar-aware climate targets (I-V + spinning), health score, psychrometrics, muscardine/flacherie risk indices, PID heater/fan/humidifier duties, feeding plan, cocoon-yield forecast, CSV series analytics. Android (Kotlin + Rust core, no internet permission) and Linux CLI, same engine. Fully offline.
+            Free: 1 batch, 7-day history. Pro US$9/month: unlimited batches, full history, export - email amexsimoes@gmail.com to subscribe, unlock code arrives by email. No refunds.
+            Environmental guidance only; Serica does not diagnose disease.

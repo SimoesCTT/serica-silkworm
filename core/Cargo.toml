@@ -1,0 +1,22 @@
+[package]
+name = "serica-core"
+version = "1.0.0"
+edition = "2021"
+description = "Serica silkworm sericulture engine: instar-aware climate, psychrometrics, PID, disease-risk, yield forecast. Std only."
+license = "LicenseRef-Source-Available-1.0"
+
+[lib]
+name = "serica_core"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+jni = ["dep:jni"]
+
+[dependencies]
+jni = { version = "0.21", optional = true }
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
