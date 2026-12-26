@@ -43,8 +43,9 @@ parts:
     build-packages: [libxkbcommon-dev, libxkbcommon-x11-dev, libwayland-dev, libx11-dev, libgl1-mesa-dev, libxcb1-dev, pkg-config]
     stage-packages: [libgl1, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libxcb1]
     override-build: |
-      cargo build --release --locked
-      cargo build --release --locked --manifest-path gui/Cargo.toml
+      rustup default stable || true
+      cargo build --release
+      cargo build --release --manifest-path gui/Cargo.toml
       mkdir -p "$CRAFT_PART_INSTALL/bin"
       install -m755 target/release/serica "$CRAFT_PART_INSTALL/bin/serica"
       install -m755 gui/target/release/serica-gui "$CRAFT_PART_INSTALL/bin/serica-gui"
