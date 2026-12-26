@@ -43,7 +43,10 @@ parts:
     build-packages: [libxkbcommon-dev, libxkbcommon-x11-dev, libwayland-dev, libx11-dev, libgl1-mesa-dev, libxcb1-dev, pkg-config]
     stage-packages: [libgl1, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libxcb1]
     override-build: |
-      rustup default stable || true
+      rustup toolchain list || true
+      export RUSTUP_TOOLCHAIN="$(rustup toolchain list 2>/dev/null | head -1 | awk '{print $1}')"
+      echo "RUSTUP_TOOLCHAIN=$RUSTUP_TOOLCHAIN"
+      cargo --version
       cargo build --release
       cargo build --release --manifest-path gui/Cargo.toml
       mkdir -p "$CRAFT_PART_INSTALL/bin"
